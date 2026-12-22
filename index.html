@@ -91,7 +91,17 @@ figcaption{font-size:15.5px;padding-top:8px;line-height:1.35}
 @media(min-width:800px){#room .top{grid-template-columns:1fr 1fr;align-items:end}
 .pics{grid-template-columns:1.5fr 1fr 1fr;gap:18px}.pics .big{grid-column:1;grid-row:1/3}.pics .big img{aspect-ratio:auto;min-height:0;height:0}figure img{aspect-ratio:1}}
 
+/* reviews */
+#reviews{background:var(--brick);color:#fff;padding:76px 0}
+.score{display:flex;align-items:center;gap:18px;margin-top:20px}.score b{font:800 clamp(64px,10vw,96px)/1 var(--head);color:var(--sun)}.score small{display:block;font-size:14.5px}
+.quotes{display:grid;gap:36px 64px;margin:28px 0 32px}
+blockquote{margin:0}blockquote p{font:600 clamp(21px,2.6vw,27px)/1.35 var(--head)}
+.stars{display:block;color:var(--sun);font-size:24px;letter-spacing:2px;line-height:1.4}
+cite{display:block;font-style:normal;margin-top:12px}
+@media(min-width:800px){.quotes{grid-template-columns:1fr 1fr}}
+
 /* book */
+.district{margin-top:26px;padding-top:22px;border-top:2px solid rgb(255 255 255/.4);max-width:42ch}.district .btn{margin-top:14px}
 #book{background:var(--violet);color:#fff;padding:80px 0;position:relative;overflow:hidden}
 #book .wrap{position:relative;display:grid;gap:32px 64px}
 .alpona{position:absolute;inset:0;width:100%;height:100%;opacity:.11}
@@ -106,6 +116,7 @@ input:not([type=checkbox]),select{width:100%;min-height:50px;padding:10px 12px;b
 /* visit */
 #visit{background:var(--sun);padding:76px 0 0}
 #visit .wrap{display:grid;gap:36px 64px;padding-bottom:64px}
+.map{grid-column:1/-1;width:100%;height:clamp(300px,45vw,420px);border:0;border-radius:8px;background:#e5e3df;display:block}
 address{font-style:normal;font-size:21px;line-height:1.4;margin:16px 0 22px}
 .dark{background:var(--ink);color:#fff}
 .tel{display:block;font:800 clamp(27px,5vw,34px)/1.35 var(--head);text-decoration:none}
@@ -115,7 +126,7 @@ dl .now{background:var(--ink);color:#fff;border-radius:6px;border-color:transpar
 footer{background:var(--green);color:#fff;padding:26px 0}
 footer .wrap{display:flex;flex-wrap:wrap;gap:4px 32px;justify-content:space-between}
 
-@media(max-width:799px){#menu{padding:44px 0 60px}#room,#book{padding:48px 0 60px}#visit{padding-top:48px}}
+@media(max-width:799px){#menu{padding:44px 0 60px}#room,#reviews,#book{padding:48px 0 60px}#visit{padding-top:48px}}
 /* phone bar and order */
 .bar{position:fixed;inset:auto 0 0;z-index:6;background:#fff;box-shadow:0 -2px 0 var(--green);padding-bottom:env(safe-area-inset-bottom)}
 .bar nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
@@ -201,9 +212,20 @@ dialog p{font-size:15.5px;margin-top:10px}
   </div>
 </div></section>
 
+<section id="reviews"><div class="wrap">
+  <h2>What customers say</h2>
+  <p class="score"><b>4.7</b><span>out of 5 on Google, from 316 reviews<small>As of December 2026</small></span></p>
+  <div class="quotes">
+    <blockquote><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><p>“The vibe is cozy and artistic. It's a cafe with a purpose which makes it one of a kind. You can sit and soak in the cafe environment while your food is getting ready or grab a book or sketch like I do if you are an artist or otherwise.”</p><cite>Suman, on District</cite></blockquote>
+    <blockquote><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><p>“Process of booking table is smooth with excellent management. Service is quick. I had ordered golbari chicken with noodles mixed with rice which was very delicious. Pokora was yummy too.”</p><cite>Suman, on District</cite></blockquote>
+  </div>
+  <div class="cta"><a class="btn" data-place>Read reviews on Google</a><a class="btn line" data-district>See ratings on District</a></div>
+</div></section>
+
 <section id="book">
   <svg class="alpona" aria-hidden="true"><defs><pattern id="ap" width="120" height="120" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-width="3"><path id="pt" d="M60 60c-16-16-16-32 0-46 16 14 16 30 0 46z"/><use href="#pt" transform="rotate(90 60 60)"/><use href="#pt" transform="rotate(180 60 60)"/><use href="#pt" transform="rotate(270 60 60)"/><path d="M60 0L120 60 60 120 0 60z" stroke-dasharray="2 9" stroke-linecap="round"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#ap)"/></svg>
-  <div class="wrap"><div><h2>Book a table</h2><p class="lead">Fill this in and WhatsApp opens with your request written out. Your table is booked once we reply.</p></div>
+  <div class="wrap"><div><h2>Book a table</h2><p class="lead">Fill this in and WhatsApp opens with your request written out. Your table is booked once we reply.</p>
+    <div class="district"><p>You can also book a table on the District app, and see its current offers.</p><a class="btn line" data-district>Book on District</a></div></div>
   <form id="form" novalidate>
     <label class="w" for="name">Your name<input id="name" autocomplete="name"></label>
     <label for="date">Date<input id="date" type="date"></label>
@@ -215,10 +237,11 @@ dialog p{font-size:15.5px;margin-top:10px}
 </section>
 
 <section id="visit"><div class="wrap">
-  <div><h2>Come over</h2><address>19/2 Radhanath Banerjee Lane<br>Bally, Howrah, West Bengal</address>
-    <a class="btn dark" data-map>Open in Google Maps</a>
+  <div><h2>Come over</h2><address>19/2 Radhanath Banerjee Lane<br>Bally, Howrah, West Bengal 711201</address>
+    <a class="btn dark" data-map>Get directions on Google Maps</a>
     <p style="margin-top:26px">Call us</p><a class="tel" href="tel:+919330167864">93301 67864</a><a class="tel" href="tel:+919804954710">98049 54710</a></div>
   <div><h3 style="font-size:30px;margin-bottom:10px">Opening hours</h3><dl id="hours"></dl></div>
+  <iframe class="map" title="Google map showing Bagichaa Cafe in Bally, Howrah" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Bagichaa+Cafe+Radhanath+Banerjee+Lane+Bally+Howrah&amp;z=17&amp;output=embed"></iframe>
 </div></section>
 </main>
 <footer><div class="wrap"><span>Bagichaa Cafe, Bally</span><span>Prices can change. We confirm the total on WhatsApp.</span></div></footer>
@@ -238,7 +261,9 @@ dialog p{font-size:15.5px;margin-top:10px}
 {
 // ---------- Edit these ----------
 const WHATSAPP = '919330167864';
-const MAP = 'https://www.google.com/maps?q=22.6501439,88.3458704';
+const MAP = 'https://www.google.com/maps/dir/?api=1&destination=Bagichaa+Cafe,+Bally,+Howrah&destination_place_id=ChIJMzt2RVqd-DkReX337o-hOyU';
+const GOOGLE_PLACE = 'https://www.google.com/maps?cid=2682915642590854521';
+const DISTRICT = 'https://www.district.in/dining/kolkata/bagichaa-cafe-2-bally-howrah';
 const CLOSED_DAY = 4;                             // 0 Sunday ... 4 Thursday
 const SESSIONS = [[540, 735], [1035, 1320]];      // minutes: 9:00-12:15, 17:15-22:00
 // Item: [name, price, type, note]. Type: v veg, e egg, n non-veg, '' not stated
@@ -270,6 +295,8 @@ const MENU = {
 // --------------------------------
 const $ = id => document.getElementById(id), wa = t => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
 document.querySelectorAll('[data-map]').forEach(a => {a.href = MAP; a.target = '_blank'; a.rel = 'noopener'});
+document.querySelectorAll('[data-place]').forEach(a => {a.href = GOOGLE_PLACE; a.target = '_blank'; a.rel = 'noopener'});
+document.querySelectorAll('[data-district]').forEach(a => {a.href = DISTRICT; a.target = '_blank'; a.rel = 'noopener'});
 document.querySelectorAll('[data-wa]').forEach(a => {a.href = wa('Hello Bagichaa Cafe, '); a.target = '_blank'; a.rel = 'noopener'});
 
 // Menu and order

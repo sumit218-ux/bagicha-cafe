@@ -12,5 +12,7 @@ Live at https://bagicha-cafe.pages.dev. Every push to `main` publishes it throug
 ## Still to confirm
 - Coffee and Desserts are sample items and cannot be ordered. Add the real ones, then remove `sample: 1`.
 - Which phone number is on WhatsApp (currently 93301 67864).
-- Opening hours and prices, which come from the cafe's District listing.
+- Opening hours: the site uses District (closed Thursday, 9:00 am to 12:15 pm and 5:15 to 10:00 pm). Google says closed Tuesday, 10:30 am to 10 pm.
+- Prices, which come from the menu on District.
+- The Google rating (4.7 from 316 reviews, December 2026) is typed in, so update it now and then.
 - Permission for the photos, which come from the same listing, or replace them.
