@@ -155,7 +155,7 @@ dialog p{font-size:15.5px;margin-top:10px}
   <div class="hello">
     <h1>Bagichaa</h1><span class="bn" lang="bn">বাগিচা ক্যাফে, বালি</span>
     <p>A little garden of a cafe in Bally, for breakfast and long evenings.</p>
-    <p class="status" id="status">Closed on Thursdays</p>
+    <p class="status" id="status">Closed on Tuesdays</p>
     <div class="cta"><a class="btn" href="#menu">See the menu</a><a class="btn line" href="#book">Book a table</a></div>
   </div>
   <svg class="scene" viewBox="0 0 800 700" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Coffee pouring from a kettle into a glass, in front of a brick wall and a green window">
@@ -264,8 +264,8 @@ const WHATSAPP = '919330167864';
 const MAP = 'https://www.google.com/maps/dir/?api=1&destination=Bagichaa+Cafe,+Bally,+Howrah&destination_place_id=ChIJMzt2RVqd-DkReX337o-hOyU';
 const GOOGLE_PLACE = 'https://www.google.com/maps?cid=2682915642590854521';
 const DISTRICT = 'https://www.district.in/dining/kolkata/bagichaa-cafe-2-bally-howrah';
-const CLOSED_DAY = 4;                             // 0 Sunday ... 4 Thursday
-const SESSIONS = [[540, 735], [1035, 1320]];      // minutes: 9:00-12:15, 17:15-22:00
+const CLOSED_DAY = 2;                             // 0 Sunday, 1 Monday, 2 Tuesday ... 6 Saturday
+const SESSIONS = [[630, 1320]];                   // minutes after midnight: 10:30 am to 10:00 pm
 // Item: [name, price, type, note]. Type: v veg, e egg, n non-veg, '' not stated
 const MENU = {
  Coffee: {sample: 1, groups: {'Hot coffee': [['Black coffee',40,'v'],['Milk coffee',50,'v'],['Cappuccino',90,'v']], 'Cold coffee': [['Cold coffee',90,'v'],['Cold coffee with ice cream',120,'v']]}},
