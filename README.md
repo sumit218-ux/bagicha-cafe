@@ -1,0 +1,16 @@
+# Bagichaa Cafe website
+
+One-page, phone-first site for Bagichaa Cafe, Bally, Howrah.
+Live at https://bagicha-cafe.pages.dev. Every push to `main` publishes it through Cloudflare Pages.
+
+- `index.html`: the live page, in one file. It is built, so don't edit it by hand.
+- `source/src.html`: edit this one. The WhatsApp number, map link, opening hours and menu are at the top of the script, under "Edit these".
+- `source/photos/`: replace a photo by keeping its file name.
+- `source/build.py`: run `python3 source/build.py` after any change to rebuild `index.html`, then commit both.
+- `_redirects`: sends visitors who open the source files on the website to the home page.
+
+## Still to confirm
+- Coffee and Desserts are sample items and cannot be ordered. Add the real ones, then remove `sample: 1`.
+- Which phone number is on WhatsApp (currently 93301 67864).
+- Opening hours and prices, which come from the cafe's District listing.
+- Permission for the photos, which come from the same listing, or replace them.

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bagichaa Cafe, Bally</title>
+<meta name="description" content="Bagichaa Cafe in Bally, Howrah. Breakfast, momo, rolls, Golbari-style chicken kassa and mocktails. See the menu, order or book a table on WhatsApp.">
+<meta name="theme-color" content="#0b4a35">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;800&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--green:#0b4a35;--leaf:#2f8f4e;--brick:#b92f1d;--sun:#f8c630;--violet:#4b3288;--ink:#1c2420;--white:#fff;--soft:#eaf3e6;
+--head:"Baloo Da 2","Hind Siliguri",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;font:17px/1.55 "Hind Siliguri",system-ui,sans-serif;color:var(--ink);background:var(--white);overflow-x:clip;padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--head);line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(36px,6vw,56px);font-weight:800}
+a{color:inherit}button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
+.wrap{max-width:1180px;margin:auto;padding-inline:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 24px;border:0;border-radius:8px;background:var(--sun);color:var(--ink);font-weight:600;text-decoration:none;cursor:pointer}
+.btn.line{background:transparent;color:#fff;border:2px solid #fff}
+.btn:active{transform:translateY(2px)}
+[hidden]{display:none!important}
+
+/* top bar */
+header{position:fixed;inset:0 0 auto;z-index:5;color:#fff;background:var(--green);padding-top:env(safe-area-inset-top)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+header b{font:800 25px/1 var(--head)}header b,header a{text-decoration:none}
+nav{display:flex;gap:4px}nav a{padding:10px 11px;font-weight:500}
+@media(max-width:480px){nav a{padding:10px 8px;font-size:16px}}
+
+/* opening */
+#top{height:230vh;background:var(--green)}
+.stage{position:sticky;top:0;height:100vh;height:100svh;min-height:580px;overflow:hidden;background:var(--green);color:#fff;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.hello{padding:84px 20px 20px;position:relative;z-index:1}
+h1{font-size:clamp(60px,19vw,132px);font-weight:800;line-height:.86}
+.hello .bn{display:block;font:600 clamp(24px,6vw,40px)/1.2 var(--head);color:var(--sun);margin-top:4px}
+.hello p{max-width:34ch;margin-top:8px}
+.status{font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.scene{width:100%;height:100%;display:block}
+.fence{position:absolute;left:0;right:0;bottom:0;height:84px;width:100%}
+@media(min-width:860px){
+ .stage{grid-template:minmax(0,1fr)/minmax(0,46fr) minmax(0,54fr)}
+ .hello{align-self:center;padding:60px 24px 90px max(24px,calc((100vw - 1140px)/2))}
+ h1{font-size:clamp(64px,7.6vw,124px)}.hello p{font-size:20px;margin-top:14px}.cta{margin-top:26px}
+}
+@media(max-width:859px){.fence{height:52px;bottom:calc(68px + env(safe-area-inset-bottom))}.stage{padding-bottom:calc(68px + env(safe-area-inset-bottom))}}
+@media(max-height:680px) and (max-width:859px){.fence{height:28px}.hello{padding-top:70px;padding-bottom:12px}h1{font-size:56px}.hello .bn{font-size:22px}}
+.puff{opacity:0;animation:rise 4.5s ease-out infinite}
+.puff:nth-child(2){animation-delay:1.5s}.puff:nth-child(3){animation-delay:3s}
+@keyframes rise{0%{opacity:0;transform:translateY(24px)}35%{opacity:.8}100%{opacity:0;transform:translateY(-70px)}}
+
+/* menu */
+#menu{padding:72px 0 80px}
+.mhead{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+.mhead p{margin-top:8px;max-width:52ch}
+.veg{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;cursor:pointer}
+.veg input{appearance:none;width:52px;height:30px;margin:0;border-radius:15px;background:#7d8a83;position:relative;cursor:pointer}
+.veg input::after{content:"";position:absolute;width:24px;height:24px;left:3px;top:3px;border-radius:50%;background:#fff;transition:left .15s}
+.veg input:checked{background:var(--leaf)}.veg input:checked::after{left:25px}
+.tabs{position:sticky;top:calc(60px + env(safe-area-inset-top));z-index:3;background:#fff;margin-top:20px;border-bottom:3px solid var(--green)}
+.tabs div{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;border:0;background:none;padding:12px 16px;min-height:50px;font:600 19px/1 var(--head);border-radius:8px 8px 0 0;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--green);color:#fff}
+.tabs button:focus-visible{outline-offset:-4px;box-shadow:none;outline-color:var(--brick)}
+#list{columns:2;column-gap:64px;padding-top:28px}
+#list section{break-inside:avoid;padding-bottom:30px}
+#list h3{font-size:27px;color:var(--brick);margin-bottom:4px}
+.note{background:var(--sun);padding:12px 16px;border-radius:8px;margin-top:20px}
+.item{display:grid;grid-template-columns:18px minmax(0,1fr) auto 84px;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid #d5ddd6;line-height:1.3}
+.item small{display:block;font-size:14.5px;color:#4d5a53}
+.item strong{font-weight:600;font-variant-numeric:tabular-nums}
+.mark{width:16px;height:16px;border:2px solid;display:grid;place-items:center}
+.mark::after{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.mark.v{color:#16803b}.mark.n{color:#a3241a}.mark.e{color:#b87400}
+.add{min-height:44px;border:2px solid var(--green);border-radius:8px;background:#fff;color:var(--green);font-weight:600;cursor:pointer;width:84px}
+.qty{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;background:var(--green);color:#fff;border-radius:8px;width:84px}
+.qty button{border:0;background:none;min-height:44px;font-size:21px;cursor:pointer;color:inherit}
+@media(max-width:800px){#list{columns:1}}
+
+/* room */
+#room{background:var(--green);color:#fff;padding:76px 0}
+#room .top{display:grid;gap:12px 48px;margin-bottom:32px}
+.pics{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+figure{margin:0;display:flex;flex-direction:column}figure img{width:100%;height:100%;flex:1;object-fit:cover;display:block;border-radius:4px;aspect-ratio:4/5}
+figcaption{font-size:15.5px;padding-top:8px;line-height:1.35}
+.pics .big{grid-column:1/-1}.pics .big img{aspect-ratio:1}
+@media(min-width:800px){#room .top{grid-template-columns:1fr 1fr;align-items:end}
+.pics{grid-template-columns:1.5fr 1fr 1fr;gap:18px}.pics .big{grid-column:1;grid-row:1/3}.pics .big img{aspect-ratio:auto;min-height:0;height:0}figure img{aspect-ratio:1}}
+
+/* book */
+#book{background:var(--violet);color:#fff;padding:80px 0;position:relative;overflow:hidden}
+#book .wrap{position:relative;display:grid;gap:32px 64px}
+.alpona{position:absolute;inset:0;width:100%;height:100%;opacity:.11}
+form{display:grid;gap:16px;grid-template-columns:1fr 1fr;background:#fff;color:var(--ink);padding:24px;border-radius:8px}
+form label{font-weight:600;display:grid;gap:4px;align-content:start}form .w{grid-column:1/-1}
+input:not([type=checkbox]),select{width:100%;min-height:50px;padding:10px 12px;border:2px solid #6d7a73;border-radius:6px;background:#fff;font-size:17px}
+.err{color:#a3241a;font-weight:600}
+#book p.lead{margin-top:14px;max-width:42ch}
+@media(min-width:800px){#book .wrap{grid-template-columns:1fr 1.1fr;align-items:center}}
+@media(max-width:420px){form{padding:18px;gap:14px 10px}}
+
+/* visit */
+#visit{background:var(--sun);padding:76px 0 0}
+#visit .wrap{display:grid;gap:36px 64px;padding-bottom:64px}
+address{font-style:normal;font-size:21px;line-height:1.4;margin:16px 0 22px}
+.dark{background:var(--ink);color:#fff}
+.tel{display:block;font:800 clamp(27px,5vw,34px)/1.35 var(--head);text-decoration:none}
+dl{margin:0}dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 12px;border-bottom:1px solid #8a6a00}dt{font-weight:600}dd{margin:0;text-align:right}
+dl .now{background:var(--ink);color:#fff;border-radius:6px;border-color:transparent}
+@media(min-width:800px){#visit .wrap{grid-template-columns:1fr 1fr}}
+footer{background:var(--green);color:#fff;padding:26px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:4px 32px;justify-content:space-between}
+
+@media(max-width:799px){#menu{padding:44px 0 60px}#room,#book{padding:48px 0 60px}#visit{padding-top:48px}}
+/* phone bar and order */
+.bar{position:fixed;inset:auto 0 0;z-index:6;background:#fff;box-shadow:0 -2px 0 var(--green);padding-bottom:env(safe-area-inset-bottom)}
+.bar nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.bar nav a{min-height:68px;display:grid;place-content:center;justify-items:center;text-decoration:none;font-weight:600;font-size:15px;line-height:1.3;color:var(--green)}
+.bar nav a:nth-child(2){background:var(--green);color:#fff}
+.bar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#open{position:fixed;z-index:6;left:12px;right:12px;bottom:calc(78px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;box-shadow:0 0 0 2px var(--ink)}
+@media(min-width:860px){.bar{display:none}body{padding-bottom:0}#open{left:auto;right:24px;bottom:24px;gap:28px}}
+dialog{width:min(520px,100%);max-width:100%;max-height:88vh;margin:auto auto 0;border:0;border-radius:14px 14px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));color:var(--ink)}
+dialog::backdrop{background:rgb(11 40 30/.7)}
+dialog .hd{display:flex;justify-content:space-between;align-items:center}dialog h2{font-size:34px}
+dialog .item{grid-template-columns:minmax(0,1fr) auto 84px}
+.x{border:0;background:none;min-height:44px;padding:0 6px;font-weight:600;text-decoration:underline;cursor:pointer}
+.tot{display:flex;justify-content:space-between;font:800 25px/1 var(--head);padding:18px 0}
+dialog label{font-weight:600;display:block;margin-bottom:12px}dialog .btn{width:100%}
+dialog p{font-size:15.5px;margin-top:10px}
+@media(min-width:600px){dialog{margin:auto;border-radius:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#top{height:auto}.stage{position:relative}.puff{animation:none;opacity:.55}.veg input::after{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="#top"><b>Bagichaa</b></a><nav aria-label="Main"><a href="#menu">Menu</a><a href="#book">Book</a><a href="#visit">Visit</a></nav></div></header>
+
+<main>
+<section id="top"><div class="stage">
+  <div class="hello">
+    <h1>Bagichaa</h1><span class="bn" lang="bn">বাগিচা ক্যাফে, বালি</span>
+    <p>A little garden of a cafe in Bally, for breakfast and long evenings.</p>
+    <p class="status" id="status">Closed on Thursdays</p>
+    <div class="cta"><a class="btn" href="#menu">See the menu</a><a class="btn line" href="#book">Book a table</a></div>
+  </div>
+  <svg class="scene" viewBox="0 0 800 700" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Coffee pouring from a kettle into a glass, in front of a brick wall and a green window">
+    <defs>
+      <pattern id="br" width="92" height="64" patternUnits="userSpaceOnUse"><path fill="#fbeee6" d="M0 0h92v64H0z"/><path fill="#c43a26" d="M3 3h86v26H3zM-43 35h86v26h-86zM49 35h86v26H49z"/></pattern>
+      <linearGradient id="al" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#ccd5d6"/><stop offset="1" stop-color="#849296"/></linearGradient>
+      <linearGradient id="co" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a9683a"/><stop offset="1" stop-color="#5a2c14"/></linearGradient>
+      <clipPath id="gl"><path d="M318 424h134l-15 172H333z"/></clipPath>
+    </defs>
+    <path fill="url(#br)" d="M-800-500h2400V700H-800z"/>
+    <!-- window -->
+    <path fill="#f8c630" d="M170-500h430v970H170z"/><path fill="#0b4a35" d="M194-500h382v946H194z"/>
+    <g fill="none" stroke="#2f8f4e" stroke-width="9"><path d="M258-500v946M322-500v946M385-500v946M448-500v946M512-500v946M194 110h382M194-110h382M194 330h382"/><circle cx="385" cy="220" r="86"/><circle cx="385" cy="220" r="48"/></g>
+    <!-- vine -->
+    <g fill="none" stroke="#7fb34d" stroke-width="5" stroke-linecap="round"><path d="M120-500V-20c50 90-30 150 14 240s-20 110-4 170M664-500V-20c-36 80 34 120-2 210"/></g>
+    <g fill="#8cc152" id="leaves"></g>
+    <!-- table -->
+    <path fill="#8a3f1d" d="M-800 596h2400v110H-800z"/><path fill="#b65a2b" d="M-800 596h2400v16H-800z"/>
+    <!-- stream -->
+    <path id="stream" d="M398 246Q384 262 384 300V590" fill="none" stroke="#8a4c26" stroke-width="13" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+    <!-- glass -->
+    <path fill="#fff" opacity=".28" d="M318 424h134l-15 172H333z"/>
+    <g clip-path="url(#gl)"><g id="fill"><path fill="url(#co)" d="M300 0h170v190H300z"/><path fill="#e8c79c" d="M300 0h170v15H300z"/></g></g>
+    <path fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" d="M318 424h134l-15 172H333z"/><path stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".7" d="M345 446l7 118"/>
+    <!-- steam -->
+    <g id="steam" opacity="0" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"><path class="puff" d="M350 400c-26-34 24-56 0-92"/><path class="puff" d="M388 396c-28-38 26-62 0-104"/><path class="puff" d="M426 400c-26-34 24-56 0-92"/></g>
+    <!-- kettle, spout tip at 398,246 -->
+    <g id="kettle">
+      <path fill="none" stroke="#3c2418" stroke-width="17" stroke-linecap="round" d="M508 200C500 82 686 82 680 200"/>
+      <path fill="url(#al)" d="M392 238l20-10c40 16 52 62 92 74l-8 52c-66-12-62-86-104-116z"/>
+      <path fill="url(#al)" d="M506 216h176c44 40 56 96 40 144-4 12-14 18-28 18H494c-14 0-24-6-28-18-16-48-4-104 40-144z"/>
+      <path fill="#dfe6e6" d="M506 218c10-34 166-34 176 0z"/><circle cx="594" cy="184" r="12" fill="#3c2418"/>
+      <path stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none" opacity=".75" d="M500 262c-16 24-18 50-12 76"/>
+    </g>
+  </svg>
+  <svg class="fence" aria-hidden="true"><defs><pattern id="fe" width="44" height="84" patternUnits="userSpaceOnUse"><path fill="#fff" d="M0 34h44v9H0zM0 62h44v9H0zM8 84V16L22 2l14 14v68z"/><path fill="#d3ddd5" d="M32 12l4 4v68h-4z"/></pattern></defs><rect width="100%" height="84" fill="url(#fe)"/></svg>
+</div></section>
+
+<section id="menu"><div class="wrap">
+  <div class="mhead"><div><h2>Menu</h2><p>Add what you like, then send the order to us on WhatsApp. Tell us if you want it without onion or garlic.</p></div>
+  <label class="veg"><input type="checkbox" id="veg">Veg only</label></div></div>
+  <div class="tabs"><div class="wrap" role="tablist" aria-label="Menu sections" id="tabs"></div></div>
+  <div class="wrap"><p class="note" id="sample" hidden>Sample items. The menu we have doesn't list these yet, so they can't be ordered.</p><div id="list" role="tabpanel" tabindex="-1"></div></div>
+</section>
+
+<section id="room"><div class="wrap">
+  <div class="top"><h2>Sit inside the garden</h2><p>Bagicha means garden. Ours has a picket fence, vines on the window grilles and a wall of leaves, all indoors.</p></div>
+  <div class="pics">
+    <figure class="big"><img alt="Wooden tables beside a red brick wall, a green window grille with vines and a leaf wall with sunflowers" src="{{window-tables}}"><figcaption>The window tables</figcaption></figure>
+    <figure><img loading="lazy" alt="A table on green turf behind a white picket fence, with a purple patterned wall" src="{{fenced-corner}}"><figcaption>The fenced corner</figcaption></figure>
+    <figure><img loading="lazy" alt="Plate with fried eggs, fish fingers, toast, fries, corn and vegetables" src="{{brunch-platter}}"><figcaption>Balanced brunch platter, ₹179</figcaption></figure>
+    <figure><img loading="lazy" alt="Sunset seen through a large window with plants outside" src="{{evening-window}}"><figcaption>Evening at the window</figcaption></figure>
+    <figure><img loading="lazy" alt="Box with soup, boiled vegetables, chicken and salad" src="{{soup-box}}"><figcaption>Soup, boiled veggies and chicken, ₹149</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="book">
+  <svg class="alpona" aria-hidden="true"><defs><pattern id="ap" width="120" height="120" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-width="3"><path id="pt" d="M60 60c-16-16-16-32 0-46 16 14 16 30 0 46z"/><use href="#pt" transform="rotate(90 60 60)"/><use href="#pt" transform="rotate(180 60 60)"/><use href="#pt" transform="rotate(270 60 60)"/><path d="M60 0L120 60 60 120 0 60z" stroke-dasharray="2 9" stroke-linecap="round"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#ap)"/></svg>
+  <div class="wrap"><div><h2>Book a table</h2><p class="lead">Fill this in and WhatsApp opens with your request written out. Your table is booked once we reply.</p></div>
+  <form id="form" novalidate>
+    <label class="w" for="name">Your name<input id="name" autocomplete="name"></label>
+    <label for="date">Date<input id="date" type="date"></label>
+    <label for="time">Time<select id="time"></select></label>
+    <label class="w" for="guests">Guests<select id="guests"></select></label>
+    <p class="err w" id="err" role="alert" hidden></p>
+    <button class="btn w">Request on WhatsApp</button>
+  </form></div>
+</section>
+
+<section id="visit"><div class="wrap">
+  <div><h2>Come over</h2><address>19/2 Radhanath Banerjee Lane<br>Bally, Howrah, West Bengal</address>
+    <a class="btn dark" data-map>Open in Google Maps</a>
+    <p style="margin-top:26px">Call us</p><a class="tel" href="tel:+919330167864">93301 67864</a><a class="tel" href="tel:+919804954710">98049 54710</a></div>
+  <div><h3 style="font-size:30px;margin-bottom:10px">Opening hours</h3><dl id="hours"></dl></div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Bagichaa Cafe, Bally</span><span>Prices can change. We confirm the total on WhatsApp.</span></div></footer>
+
+<button class="btn" id="open" hidden><span id="cnt"></span><span>View order</span></button>
+<div class="bar"><nav aria-label="Contact">
+  <a href="tel:+919330167864"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A17 17 0 013 5a2 2 0 012-2z"/></svg>Call</a>
+  <a data-wa><svg viewBox="0 0 24 24"><path d="M3 21l1.6-5A9 9 0 118 19.500z"/><path d="M8.500 11h7M8.500 14h4"/></svg>WhatsApp</a>
+  <a data-map><svg viewBox="0 0 24 24"><path d="M12 21s7-6.500 7-12a7 7 0 10-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/></svg>Directions</a></nav></div>
+<dialog id="cart" aria-labelledby="ct"><div class="hd"><h2 id="ct">Your order</h2><button class="x" id="close">Close</button></div>
+  <div id="lines"></div><div class="tot"><span>Total</span><span id="total"></span></div>
+  <label for="how">How would you like it?<select id="how"><option>Pickup</option><option>Eat at the cafe</option></select></label>
+  <label for="note">Note (optional)<input id="note" placeholder="No onion or garlic"></label>
+  <a class="btn" id="send" target="_blank" rel="noopener">Send order on WhatsApp</a><p>WhatsApp opens with your order written out. Nothing is ordered until you press send there and we reply.</p></dialog>
+
+<script>
+{
+// ---------- Edit these ----------
+const WHATSAPP = '919330167864';
+const MAP = 'https://www.google.com/maps?q=22.6501439,88.3458704';
+const CLOSED_DAY = 4;                             // 0 Sunday ... 4 Thursday
+const SESSIONS = [[540, 735], [1035, 1320]];      // minutes: 9:00-12:15, 17:15-22:00
+// Item: [name, price, type, note]. Type: v veg, e egg, n non-veg, '' not stated
+const MENU = {
+ Coffee: {sample: 1, groups: {'Hot coffee': [['Black coffee',40,'v'],['Milk coffee',50,'v'],['Cappuccino',90,'v']], 'Cold coffee': [['Cold coffee',90,'v'],['Cold coffee with ice cream',120,'v']]}},
+ Snacks: {groups: {
+  'Starters': [['Onion fritters',70,'v'],['Veg pakora',70,'v','4 pcs'],['Paneer pakora',80,'v','4 pcs'],['Soyabean pakora',100,'v'],['Paneer fingers',100,'v','4 pcs'],['French fries',90,'v','Small'],['French fries',180,'v','Large'],['Chilli paneer, dry or gravy',100,'v','4 pcs'],['Chilli paneer, dry or gravy',170,'v','8 pcs']],
+  'Momo': [['Steamed veg momo with soup',70,'v','5 pcs'],['Fried veg momo',80,'v','5 pcs'],['Pan-fried veg momo',100,'v','5 pcs']],
+  'Chaat': [['Corn chaat',80,'v'],['Golden fried corn chaat',100,'v'],['Pan-fried corn chaat',120,'v'],['Peanut chaat',80,'v'],['Chana chaat',80,'v'],['Masala papad chaat',70,'v','2 pcs']],
+  'Rolls': [['Vegetable roll',50,'v'],['Paneer roll',70,'v'],['Special veg roll',100,'v','Paneer or corn']],
+  'Maggi': [['Plain Maggi',40,'v'],['Vegetable Maggi',50,'v'],['Egg Maggi',60,'e'],['Chicken Maggi',80,'n'],['Egg chicken Maggi',90,'n'],['Chowmein-style egg chicken Maggi',100,'n'],['Egg chicken cheese Maggi',120,'n'],['Extra cheese',30,'v'],['Double cheese',60,'v']]}},
+ Desserts: {sample: 1, groups: {'Sweet things': [['Chocolate brownie',90,'e'],['Brownie with ice cream',130,'e'],['Vanilla ice cream',60,'v'],['Gulab jamun',50,'v','2 pcs']]}},
+ Breakfast: {groups: {
+  'Desi breakfast': [['Kochuri and sabji',50,'v','4 pcs'],['Paratha, sabji, achar and salad',40,'v','2 pcs'],['Poha',80,'v'],['Extra kochuri',10,'v'],['Extra sabji',10,'v','Small bowl'],['Extra paratha',10,'v']],
+  'Toast': [['Butter toast',30,'v'],['Egg toast',40,'e'],['Double egg toast',50,'e']],
+  'Sandwiches': [['Veg grilled sandwich',70,'v','2 pcs'],['Non-veg grilled sandwich',80,'n','2 pcs']],
+  'Oats': [['Oats pancake',60,'','2 pcs, with honey or chocolate sauce'],['Oats chilla with veggies',70,'v','2 pcs'],['Oats chilla with egg and veggies',80,'e','2 pcs'],['Oats chilla with veggies and chicken',100,'n','2 pcs']]}},
+ Meals: {groups: {
+  'Combos': [['Laccha paratha and chilli chicken',149,'n','2 parathas, 4 pcs chicken, salad'],['Laccha paratha and chicken kassa',149,'n','2 parathas, 2 pcs Golbari style, salad'],['Veg fried rice and chilli paneer',149,'v','4 pcs'],['Veg fried rice and chilli chicken',149,'n','4 pcs'],['Egg chicken fried rice and chilli chicken',169,'n','4 pcs'],['Egg chicken chow and chilli chicken',169,'n','4 pcs'],['Basanti pulao and chicken kassa',179,'n','2 pcs, Golbari style'],['Mixed chowmein and chilli chicken',199,'n','4 pcs'],['Mixed fried rice and chilli chicken',199,'n','4 pcs'],['Mixed chowmein and chilli prawn',219,'n','4 pcs'],['Mixed fried rice and chilli prawn',219,'n','4 pcs']],
+  'Rice': [['Egg fried rice',110,'e'],['Chicken fried rice',130,'n'],['Egg chicken fried rice',140,'n'],['Prawn fried rice',160,'n'],['Mixed fried rice',170,'n']],
+  'Pasta': [['Veg pasta',150,'v','Red or white sauce, 1 toast'],['Chicken pasta',180,'n','Red or white sauce, 1 toast'],['Chicken and prawn pasta',200,'n','Red or white sauce, 1 toast']],
+  'Chicken and prawn': [['Chicken kassa, Golbari style',100,'n','2 pcs'],['Chicken kassa, Golbari style',180,'n','4 pcs'],['Chilli chicken',100,'n','4 pcs'],['Chilli chicken',170,'n','8 pcs'],['Chilli prawn',100,'n','4 pcs'],['Chilli prawn',180,'n','8 pcs'],['Garlic chicken',100,'n','4 pcs'],['Garlic chicken',180,'n','8 pcs'],['Chicken hot garlic',100,'n','4 pcs'],['Chicken hot garlic',180,'n','8 pcs'],['Chicken Manchurian',100,'n','4 pcs'],['Chicken Manchurian',180,'n','8 pcs']],
+  'Soups': [['Momo soup thukpa',30,'v'],['Lemon coriander corn soup',60,'v'],['Hot and sour soup',80,'v'],['Manchow soup',120,'v']],
+  'Salads and balanced plates': [['Vegetable corn salad',100,'v'],['Chicken vegetable salad',120,'n'],['Mexican chicken salad',149,'n','Spicy'],['Non-veg soup, boiled veggies and chicken',149,'n'],['Veg soup, boiled veggies and corn chaat salad',149,'v'],['Bagichaa’s balanced brunch platter',179,'n','2 fish fingers, corn, sautéed veggies, fries, 2 butter toast, 2 eggs']]}},
+ Drinks: {groups: {
+  'Mocktails': [['Blue lagoon',70,'v'],['Virgin mojito',70,'v'],['Masala mango',60,'v'],['Jeera chatpata',50,'v'],['Fresh lime soda',50,'v','Salt or sweet'],['Masala cola',50,'v']],
+  'Smoothies, no sugar': [['Dry fruits smoothie',80,'v'],['Oats smoothie',80,'v','Oats, curd, honey, chia seeds'],['Banana, oats and dry fruits smoothie',100,'v']]}}
+};
+// --------------------------------
+const $ = id => document.getElementById(id), wa = t => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
+document.querySelectorAll('[data-map]').forEach(a => {a.href = MAP; a.target = '_blank'; a.rel = 'noopener'});
+document.querySelectorAll('[data-wa]').forEach(a => {a.href = wa('Hello Bagichaa Cafe, '); a.target = '_blank'; a.rel = 'noopener'});
+
+// Menu and order
+const items = [], cart = new Map(); let tab = 'Snacks';
+for (const c in MENU) for (const g in MENU[c].groups) for (const [name, price, type, note = ''] of MENU[c].groups[g]) items.push({id: items.length, c, g, name, price, type, note});
+const label = {v: 'Veg', e: 'Contains egg', n: 'Non-veg'};
+const control = i => cart.get(i.id) ? `<span class="qty"><button data-d="-1" data-i="${i.id}" aria-label="Remove one ${i.name}">−</button><b>${cart.get(i.id)}</b><button data-d="1" data-i="${i.id}" aria-label="Add one ${i.name}">+</button></span>` : `<button class="add" data-d="1" data-i="${i.id}" aria-label="Add ${i.name} ${i.note}">Add</button>`;
+const names = Object.keys(MENU);
+$('tabs').innerHTML = names.map(n => `<button role="tab" id="t-${n}" aria-controls="list">${n}</button>`).join('');
+function draw() {
+  const s = MENU[tab].sample, veg = $('veg').checked;
+  $('tabs').querySelectorAll('button').forEach(b => {const on = b.textContent === tab; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1});
+  $('list').setAttribute('aria-labelledby', 't-' + tab); $('sample').hidden = !s;
+  $('list').innerHTML = Object.keys(MENU[tab].groups).map(g => {
+    const r = items.filter(i => i.c === tab && i.g === g && (!veg || i.type === 'v'));
+    return r.length ? `<section><h3>${g}</h3>${r.map(i => `<div class="item"><span ${i.type ? `class="mark ${i.type}" role="img" aria-label="${label[i.type]}"` : ''}></span><span>${i.name}${i.note ? `<small>${i.note}</small>` : ''}</span><strong>₹${i.price}</strong>${s ? '<small>Sample</small>' : control(i)}</div>`).join('')}</section>` : ''}).join('');
+}
+function drawCart() {
+  const l = [...cart].map(([id, q]) => ({...items[id], q})), n = l.reduce((a, i) => a + i.q, 0), t = l.reduce((a, i) => a + i.q * i.price, 0);
+  $('open').hidden = !n; $('cnt').textContent = `${n} ${n === 1 ? 'item' : 'items'}, ₹${t}`; $('total').textContent = '₹' + t;
+  $('lines').innerHTML = l.map(i => `<div class="item"><span>${i.name}${i.note ? `<small>${i.note}</small>` : ''}</span><strong>₹${i.price * i.q}</strong>${control(i)}</div>`).join('');
+  const note = $('note').value.trim();
+  $('send').href = wa(`Hello Bagichaa Cafe, I would like to order:\n\n${l.map(i => `${i.q} x ${i.name}${i.note ? ` (${i.note})` : ''} - ₹${i.price * i.q}`).join('\n')}\n\nTotal: ₹${t}\n${$('how').value}${note ? `\nNote: ${note}` : ''}`);
+  if (!n && $('cart').open) $('cart').close();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-i]'); if (!b) return;
+  const id = +b.dataset.i, q = (cart.get(id) || 0) + +b.dataset.d, box = b.closest('#lines,#list').id;
+  q > 0 ? cart.set(id, q) : cart.delete(id); draw(); drawCart();
+  const f = $(box).querySelectorAll(`[data-i="${id}"]`); ([...f].find(x => x.dataset.d === b.dataset.d) || f[0])?.focus({preventScroll: true});
+});
+function pick(n) {tab = n; draw(); $('t-' + n).scrollIntoView({block: 'nearest', inline: 'center'});
+  const y = document.querySelector('.tabs').parentElement.querySelector('.mhead').getBoundingClientRect().bottom; if (y < 40) scrollTo({top: scrollY + y - 40, behavior: 'instant'})}
+$('tabs').onclick = e => {const b = e.target.closest('button'); if (b) pick(b.textContent)};
+$('tabs').onkeydown = e => {const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (d) {e.preventDefault(); pick(names[(names.indexOf(tab) + d + names.length) % names.length]); $('t-' + tab).focus({preventScroll: true})}};
+$('veg').onchange = draw; $('how').onchange = $('note').oninput = drawCart;
+$('open').onclick = () => $('cart').showModal(); $('close').onclick = () => $('cart').close();
+$('cart').onclick = e => {if (e.target === $('cart')) $('cart').close()};
+draw(); drawCart();
+
+// Hours, always in India time
+const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const clock = m => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+const india = () => new Date(Date.now() + 330 * 60000);   // read with getUTC*
+function hours() {
+  const d = india(), day = d.getUTCDay(), m = d.getUTCHours() * 60 + d.getUTCMinutes(), open = day !== CLOSED_DAY;
+  const now = open && SESSIONS.find(s => m >= s[0] && m < s[1]), next = open && SESSIONS.find(s => m < s[0]);
+  const tm = (day + 1) % 7, nd = tm === CLOSED_DAY ? (tm + 1) % 7 : tm;
+  $('status').textContent = now ? `Open now, until ${clock(now[1])}` : next ? `Closed now, opens at ${clock(next[0])}` : `Closed now, opens ${nd === tm ? 'tomorrow' : DAYS[nd]} at ${clock(SESSIONS[0][0])}`;
+  $('hours').innerHTML = [1,2,3,4,5,6,0].map(i => `<div class="${i === day ? 'now' : ''}"><dt>${DAYS[i]}</dt><dd>${i === CLOSED_DAY ? 'Closed' : SESSIONS.map(s => `${clock(s[0])} to ${clock(s[1])}`).join('<br>')}</dd></div>`).join('');
+}
+hours(); setInterval(hours, 60000);
+
+// Booking
+$('guests').innerHTML = [1,2,3,4,5,6,7,8,9,10].map(n => `<option ${n === 2 ? 'selected' : ''}>${n}</option>`).join('') + '<option>More than 10</option>';
+const iso = d => d.toISOString().slice(0, 10), dayOf = v => new Date(v + 'T00:00:00Z').getUTCDay();
+function slots(v) {
+  const d = india(), min = v === iso(d) ? d.getUTCHours() * 60 + d.getUTCMinutes() + 30 : 0, o = [];
+  if (dayOf(v) !== CLOSED_DAY) for (const [a, b] of SESSIONS) for (let m = Math.ceil(a / 30) * 30; m <= b - 45; m += 30) if (m >= min) o.push(m);
+  return o;
+}
+function times() {
+  const v = $('date').value, o = v ? slots(v) : [];
+  $('time').innerHTML = o.length ? o.map(m => `<option>${clock(m)}</option>`).join('') : '<option value="">No times</option>';
+  fail(v && !o.length ? (dayOf(v) === CLOSED_DAY ? `We are closed on ${DAYS[CLOSED_DAY]}s. Pick another day.` : 'No times left that day. Pick another day.') : '');
+}
+const fail = t => {$('err').textContent = t; $('err').hidden = !t};
+{const d = india(); $('date').min = iso(d); while (!slots(iso(d)).length) d.setUTCDate(d.getUTCDate() + 1); $('date').value = iso(d)}
+$('date').onchange = times; times();
+$('form').onsubmit = e => {
+  e.preventDefault(); const n = $('name').value.trim(), v = $('date').value;
+  if (!n) {fail('Enter your name so we know who the table is for.'); return $('name').focus()}
+  if (!v || v < $('date').min) {fail('Pick a date from today onwards.'); return $('date').focus()}
+  if (!$('time').value) {times(); return $('date').focus()}
+  fail(''); const when = new Date(v + 'T00:00:00Z').toLocaleDateString('en-IN', {weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC'});
+  const a = document.createElement('a'); a.target = '_blank'; a.rel = 'noopener';
+  a.href = wa(`Hello Bagichaa Cafe, I would like to book a table.\n\nName: ${n}\nDate: ${when}\nTime: ${$('time').value}\nGuests: ${$('guests').value}`); document.body.append(a); a.click(); a.remove();
+};
+
+// Opening: the pour follows the scroll
+$('leaves').innerHTML = [[120,-90,150],[120,-40,20],[664,-80,20],[118,30,20],[146,82,150],[112,130,30],[140,196,160],[120,262,20],[136,330,170],[116,384,30],[654,30,150],[672,84,20],[650,140,160],[664,186,30]].map(([x, y, r]) => `<path transform="translate(${x} ${y}) rotate(${r})" d="M0 0c10-24 34-26 50-16C44 6 22 16 0 0z"/>`).join('');
+const still = matchMedia('(prefers-reduced-motion:reduce)'), k = (p, a, b) => Math.min(1, Math.max(0, (p - a) / (b - a)));
+function pour() {
+  const s = $('top'), p = still.matches ? 1 : k(scrollY, 0, Math.max(1, s.offsetHeight - innerHeight));
+  const tilt = k(p, 0, .2) - k(p, .8, .95), run = k(p, .16, .26), end = k(p, .78, .86), full = .12 + .74 * k(p, .24, .82);
+  $('kettle').setAttribute('transform', `rotate(${-6 - 26 * tilt} 398 246)`);
+  $('stream').setAttribute('stroke-dashoffset', end ? -end : 1 - run); $('stream').style.visibility = run && end < 1 ? 'visible' : 'hidden';
+  $('fill').setAttribute('transform', `translate(0 ${596 - 172 * full})`); $('steam').setAttribute('opacity', .35 + .65 * k(p, .4, .9));
+}
+let q; const ask = () => {if (!q) q = requestAnimationFrame(() => {q = 0; pour()})};
+addEventListener('scroll', ask, {passive: true}); addEventListener('resize', ask); still.addEventListener('change', ask); pour();
+}
+</script>
+</body>
+</html>
